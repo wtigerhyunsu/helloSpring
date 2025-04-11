@@ -1,0 +1,37 @@
+server:
+    port: 7994
+
+spring:
+  profiles:  - dev
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://127.0.0.1:3306/test
+    username: root
+    password: 1234
+  mvc:
+    throw-exception-if-no-handler-found: true
+
+mybatis:
+  mapper-locations:
+  - classpath*:mapper/*.xml
+  # type-aliases-package: 
+  #   net.herit.sample.model.entity
+
+logging:
+  call:
+    multiline: true
+    except-query-log: true
+  config: file:../config/logback-spring-dev.xml
+  
+token:
+  access-token-secret: heritCmmSrv
+  refresh-token-secret: heritWeSoFly
+  issuer: herit
+  access-token-subject: acetkn
+  refresh-token-subject: rfshtkn
+  audience: serverName
+  typeKey: typ
+  type-client: 1
+  type-server: 2
+  refresh-token-expiration-hour: 8760
+  refresh-token-header: x-token

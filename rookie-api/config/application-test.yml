@@ -1,0 +1,42 @@
+server:
+    port: 8080
+
+spring:
+  profiles:
+  - local
+  datasource:
+    url: jdbc:h2:mem:test
+    driver-class-name: org.h2.Driver
+    data-username: sa
+    data-password: 
+#    driver-class-name: org.mariadb.jdbc.Driver
+#    url: jdbc:mariadb://127.0.0.1:3306/test
+#    username: root
+#    password: 1234
+#    initialization-mode: always
+    # 주의: 내장 DB가 아닌 경우에도 schema.sql, data.sql이 동작할 수 있게해주는 설정으로 테이블이 삭제될 수 있음
+
+mybatis:
+  mapper-locations:
+  - classpath*:mapper/*.xml
+  # type-aliases-package: 
+  #   net.herit.sample.model.entity
+
+logging:
+  call:
+    multiline: false
+    except-query-log: true
+  config: file:./config/logback-spring-test.xml
+
+token:
+  access-token-secret: heritCmmSrv
+  refresh-token-secret: heritWeSoFly
+  issuer: herit
+  access-token-subject: acetkn
+  refresh-token-subject: rfshtkn
+  audience: serverName
+  typeKey: typ
+  type-client: 1
+  type-server: 2
+  refresh-token-expiration-hour: 8760
+  refresh-token-header: x-token

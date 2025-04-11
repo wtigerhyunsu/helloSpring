@@ -1,0 +1,230 @@
+= Rookie API Guide
+Herit ;
+:doctype: book
+:icons: font
+:source-highlighter: highlightjs
+:toc: left
+:toclevels: 4
+:sectlinks:
+:operation-curl-request-title: Example request
+:operation-http-response-title: Example response
+
+[[overview]]
+= 개요
+
+[[overview-http-verbs]]
+
+== HTTP 상태 코드
+
+[cols="2,2,6"]
+|===
+| HTTP응답코드 | 결과 코드 | 설명
+
+| `200`
+| 0
+| 성공
+
+| `404`
+| 1
+| not support : ${uri} 
+
+| `400`
+| 2
+| invalid parameter
+
+| `400`
+| 3
+| duplicated contents
+
+| `500`
+| 4
+| Exception
+
+| `401`
+| 101
+| invalid oauth token
+
+| `401`
+| 102
+| invalid auth token
+
+| `401`
+| 103
+| not exist user
+
+| `401`
+| 104
+| wrong password
+
+| `401`
+| 105
+| wrong group id
+
+| `401`
+| 106
+| already exist user
+
+|===
+
+[[overview-errors]]
+
+== 오류
+
+NOTE: 에러 응답이 발생했을 때 (상태 코드 >= 400), 본문에 해당 문제를 기술한 JSON 객체가 담겨있다. 
+
+[[resources]]
+= 리소스
+
+[[resources-common]]
+== 공통 파라메터
+
+
+
+[[resources-common-header]]
+==== 공통헤더
+include::{snippets}/health-check-controller-tests/health-check/request-headers.adoc[]
+
+
+
+[[resources-api]]
+== 서비스 API
+
+
+
+[[resources-sample-api]]
+====  API..
+NOTE: API 준비중입니다.
+
+
+
+[[resources-health-check]]
+==== healthCheck API
+
+include::{snippets}/health-check-controller-tests/health-check/http-request.adoc[]
+include::{snippets}/health-check-controller-tests/health-check/curl-request.adoc[]
+
+include::{snippets}/health-check-controller-tests/health-check/http-response.adoc[]
+include::{snippets}/health-check-controller-tests/health-check/response-fields.adoc[]
+
+
+
+[[resources-json-web-token]]
+==== Server Json Web Token 발급 API
+
+include::{snippets}/jwt-controller-tests/request-server-access-token/http-request.adoc[]
+include::{snippets}/jwt-controller-tests/request-server-access-token/curl-request.adoc[]
+
+include::{snippets}/jwt-controller-tests/request-server-access-token/http-response.adoc[]
+include::{snippets}/jwt-controller-tests/request-server-access-token/request-fields.adoc[]
+include::{snippets}/jwt-controller-tests/request-server-access-token/response-fields.adoc[]
+
+
+
+[[resources-json-web-token]]
+==== Client Json Web Token 발급 API
+
+include::{snippets}/jwt-controller-tests/request-client-access-token/http-request.adoc[]
+include::{snippets}/jwt-controller-tests/request-client-access-token/curl-request.adoc[]
+
+include::{snippets}/jwt-controller-tests/request-client-access-token/http-response.adoc[]
+include::{snippets}/jwt-controller-tests/request-server-access-token/request-fields.adoc[]
+include::{snippets}/jwt-controller-tests/request-client-access-token/response-fields.adoc[]
+
+
+
+[[resources-json-web-token]]
+==== Server Json Web Token 재발급 API
+
+include::{snippets}/jwt-controller-tests/renewal-server-access-token/http-request.adoc[]
+include::{snippets}/jwt-controller-tests/renewal-server-access-token/curl-request.adoc[]
+
+include::{snippets}/jwt-controller-tests/renewal-server-access-token/http-response.adoc[]
+include::{snippets}/jwt-controller-tests/request-server-access-token/request-fields.adoc[]
+include::{snippets}/jwt-controller-tests/renewal-server-access-token/response-fields.adoc[]
+
+
+
+[[resources-json-post]]
+==== Json Post 테스트 API
+
+include::{snippets}/log-test-restdocs-tests/post-controller/http-request.adoc[]
+include::{snippets}/log-test-restdocs-tests/post-controller/curl-request.adoc[]
+include::{snippets}/log-test-restdocs-tests/post-controller/request-fields.adoc[]
+
+include::{snippets}/log-test-restdocs-tests/post-controller/http-response.adoc[]
+include::{snippets}/log-test-restdocs-tests/post-controller/response-fields.adoc[]
+
+
+
+[[resources-multiupload]]
+==== multiupload 테스트 API
+
+include::{snippets}/log-test-restdocs-tests/multiupload/http-request.adoc[]
+include::{snippets}/log-test-restdocs-tests/multiupload/curl-request.adoc[]
+include::{snippets}/log-test-restdocs-tests/multiupload/request-parameters.adoc[]
+include::{snippets}/log-test-restdocs-tests/multiupload/request-parts.adoc[]
+
+include::{snippets}/log-test-restdocs-tests/multiupload/http-response.adoc[]
+include::{snippets}/log-test-restdocs-tests/multiupload/response-fields.adoc[]
+
+
+
+[[resources-json-get]]
+==== Json Get 테스트 API
+
+include::{snippets}/log-test-restdocs-tests/get-controller/http-request.adoc[]
+include::{snippets}/log-test-restdocs-tests/get-controller/curl-request.adoc[]
+include::{snippets}/log-test-restdocs-tests/get-controller/request-fields.adoc[]
+
+include::{snippets}/log-test-restdocs-tests/get-controller/http-response.adoc[]
+include::{snippets}/log-test-restdocs-tests/get-controller/response-fields.adoc[]
+
+
+
+[[resources-form-urlencoded]]
+==== form-urlencoded Get 테스트 API
+
+include::{snippets}/log-test-restdocs-tests/get-form-url-encoded-controller/http-request.adoc[]
+include::{snippets}/log-test-restdocs-tests/get-form-url-encoded-controller/curl-request.adoc[]
+include::{snippets}/log-test-restdocs-tests/get-form-url-encoded-controller/request-parameters.adoc[]
+
+include::{snippets}/log-test-restdocs-tests/get-form-url-encoded-controller/http-response.adoc[]
+include::{snippets}/log-test-restdocs-tests/get-form-url-encoded-controller/response-fields.adoc[]
+
+
+
+[[resources-healthcheck-test]]
+==== health-check 테스트 API
+
+include::{snippets}/log-test-restdocs-tests/health-check/http-request.adoc[]
+include::{snippets}/log-test-restdocs-tests/health-check/curl-request.adoc[]
+
+include::{snippets}/log-test-restdocs-tests/health-check/http-response.adoc[]
+include::{snippets}/log-test-restdocs-tests/health-check/response-fields.adoc[]
+
+
+
+[[resources-healthcheck-test]]
+==== feign-post 테스트 API
+
+include::{snippets}/feign-controller-restdocs-tests/post-mapping-test/http-request.adoc[]
+include::{snippets}/feign-controller-restdocs-tests/post-mapping-test/curl-request.adoc[]
+include::{snippets}/feign-controller-restdocs-tests/post-mapping-test/request-fields.adoc[]
+
+include::{snippets}/feign-controller-restdocs-tests/post-mapping-test/http-response.adoc[]
+include::{snippets}/feign-controller-restdocs-tests/post-mapping-test/response-fields.adoc[]
+
+
+
+[[resources-healthcheck-test]]
+==== feign-get 테스트 API
+
+include::{snippets}/feign-controller-restdocs-tests/get-mapping-test/http-request.adoc[]
+include::{snippets}/feign-controller-restdocs-tests/get-mapping-test/curl-request.adoc[]
+include::{snippets}/feign-controller-restdocs-tests/get-mapping-test/request-fields.adoc[]
+
+include::{snippets}/feign-controller-restdocs-tests/get-mapping-test/http-response.adoc[]
+include::{snippets}/feign-controller-restdocs-tests/get-mapping-test/response-fields.adoc[]
+
+
+

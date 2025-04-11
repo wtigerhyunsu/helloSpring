@@ -1,0 +1,41 @@
+// suppress inspection "AsciiDocLinkResolve" for whole file
+= api-demo API 가이드
+Herit ;
+:doctype: book
+:icons: font
+:source-highlighter: highlightjs
+:toc: left
+:toclevels: 4
+:sectlinks:
+:operation-curl-request-title: 예제 요청
+:operation-http-response-title: 예제 응답
+
+[[overview]]
+== 개요
+본 문서는 sms-service API의 사용 방법과 각 API의 상세 설명을 제공합니다.
+
+[[resources]]
+== 리소스
+다음 섹션에서는 API에서 사용 가능한 주요 리소스에 대해 설명합니다.
+
+[[resources-common]]
+== 공통 파라메터
+
+[[resources-common-header]]
+==== 공통 헤더
+공통 헤더에 대한 상세 설명과 예제는 아래를 참조하세요.
+
+[[resources-api]]
+== 서비스 API
+===  공통 서비스
+
+[[resources-get-access-token-info]]
+=== controller
+설명
+
+include::{snippets}/apit-demo-restdoc/http-request.adoc[]
+include::{snippets}/apit-demo-restdoc/request-fields.adoc[]
+include::{snippets}/apit-demo-restdoc/http-response.adoc[]
+include::{snippets}/apit-demo-restdoc/response-fields.adoc[]
+
+
